@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Redirection…</title>
+  <meta name="robots" content="noindex">
+  <script>
+  (async () => {
+    const path = location.pathname.replace(/\/+$/, ""); // sans slash final
+    try {
+      // routes.json est servi depuis la racine du site
+      const res = await fetch("/routes.json", { cache: "no-store" });
+      const map = await res.json();
+      const dest = map[path] || map[path + "/"] || map[path.replace(/\/QR/, "")]; // tolérance si dans un sous-dossier
+      if (dest) return location.replace(dest);
+    } catch(e) {}
+    document.getElementById("fallback").style.display = "block";
+    document.getElementById("asked").textContent = path || "/";
+  })();
+  </script>
+</head>
+<body>
+  <div id="fallback" style="display:none">
+    <h1>Introuvable</h1>
+    <p>La route <code id="asked"></code> n’a pas de destination configurée.</p>
+  </div>
+</body>
+</html>
