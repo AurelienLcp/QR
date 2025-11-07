@@ -9,7 +9,7 @@
     const path = location.pathname.replace(/\/+$/, ""); // sans slash final
     try {
       // routes.json est servi depuis la racine du site
-      const res = await fetch("/routes.json", { cache: "no-store" });
+      const res = await fetch("routes.json", { cache: "no-store" });
       const map = await res.json();
       const dest = map[path] || map[path + "/"] || map[path.replace(/\/QR/, "")]; // tolérance si dans un sous-dossier
       if (dest) return location.replace(dest);
