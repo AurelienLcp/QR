@@ -1,5 +1,7 @@
 {
   "/VRstudy1": "https://3dviewer.net/#model=https://raw.githubusercontent.com/AurelienLcp/3DModels/main/VirtualRoom_Expe1_and_2.fbx",
   "/VRstudy3": "https://3dviewer.net/#model=https://raw.githubusercontent.com/AurelienLcp/3DModels/main/VirtualEnvironment_Expe3.fbx",
+  "/DyadDatasetDOI": "https://doi.org/10.57745/EXEE2Z",
+  "/TriadDatasetDOI": "https://doi.org/10.57745/06WHCK",
   "/app": "https://exemple.com/deeplink"
 }
